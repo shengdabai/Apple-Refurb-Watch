@@ -9,11 +9,18 @@
 
 ## 快速开始
 
+只想看看项目能否运行？在仓库根目录用 Python 3 执行 `python3 -m unittest`。离线测试不需要邮箱、飞书、苹果官网或汇总页服务器。
+
+要试一次真实巡检，请使用没有 `state.json` 的新克隆。只在尚无 `config.json` 时复制示例：
+
 ```bash
-cp config.example.json config.json   # 按需改收件人、机型、SMTP；汇总页默认关闭
-export APPLE_MONITOR_SMTP_PASS=...     # 用 SMTP 时需要；只用飞书可不设
-python3 monitor.py                       # 首次运行建立基线，不发通知
+cp config.example.json config.json
+python3 monitor.py --once
 ```
+
+这一步会访问苹果官网，并在成功后把当前在架的**监测机型**货号记入通知基线，不发送上新提醒。随后运行 `python3 monitor.py --status`，确认 `first_run_done` 为 `true` 且 `last_status` 为 `"ok"`；不能只凭 `--once` 的退出码判断是否成功。
+
+示例配置默认关闭汇总页上传。如果复用已有状态，巡检可能发送真实通知；扩大监测范围后，原已在架的货号也可能被识别为新上架。如果启用了汇总页远程上传，首次巡检也可能上传。配置通知前，请先阅读下文相应通道的说明。
 
 ## 汇总页
 
@@ -44,7 +51,7 @@ python3 monitor.py                       # 首次运行建立基线，不发通�
 
 ## SMTP 兜底：填授权码
 
-邮件用 QQ 邮箱 SMTP 发送（自己发给自己）。需要一个 **SMTP 授权码**（不是登录密码）：
+如使用 QQ 邮箱兜底，先在 `config.json` 中把 `smtp.host` 改为 `smtp.qq.com`，将 `smtp.sender` 和 `recipient` 的占位地址替换为实际邮箱；若自己发给自己，两者填同一个地址。示例中的端口为 `465`。再准备一个 **SMTP 授权码**（不是登录密码）：
 
 1. 登录 QQ 邮箱网页版 → 设置 → 账号
 2. 找到「POP3/IMAP/SMTP/Exchange/CardDAV/CalDAV 服务」
