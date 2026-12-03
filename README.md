@@ -9,11 +9,16 @@
 
 ## 快速开始
 
+只想看看项目能否运行？在仓库根目录用 Python 3 执行 `python3 -m unittest`。离线测试不需要邮箱、飞书、苹果官网或汇总页服务器。
+
+要试一次真实巡检，请使用没有 `state.json` 的新克隆。只在尚无 `config.json` 时复制示例：
+
 ```bash
-cp config.example.json config.json   # 按需改收件人、机型、SMTP；汇总页默认关闭
-export APPLE_MONITOR_SMTP_PASS=...     # 用 SMTP 时需要；只用飞书可不设
-python3 monitor.py                       # 首次运行建立基线，不发通知
+cp config.example.json config.json
+python3 monitor.py --once
 ```
+
+这一步会访问苹果官网，并在成功后保存当前在架货号作为基线，不发送上新提醒。示例配置默认关闭汇总页上传。如果复用已有状态，巡检可能发送真实通知；如果启用了汇总页远程上传，首次巡检也可能上传。配置通知前，请先阅读下文相应通道的说明。
 
 ## 汇总页
 
